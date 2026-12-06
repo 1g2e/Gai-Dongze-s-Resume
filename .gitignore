@@ -1,0 +1,10 @@
+# 依赖与临时文件
+node_modules/
+.DS_Store
+*.log
+
+# 工作区本地数据（不要提交）
+.workbuddy/
+
+# 临时文件
+.tmp_img/

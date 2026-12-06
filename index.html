@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="个人主页 —— 机器人项目作品集与博士申请简历展示" />
+  <title>盖东泽 · 机器人方向博士申请 · 个人主页</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== 粒子/网格动态背景 ===== -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ===== 导航 ===== -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#home">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">ROBOT<span class="accent">·</span>LAB</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" class="nav-link active">首页</a>
+      <a href="#projects" class="nav-link">机器人项目</a>
+      <a href="#resume" class="nav-link">简历</a>
+      <a href="#research" class="nav-link">研究兴趣</a>
+      <a href="#contact" class="nav-link">联系我</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ===== 首页 Hero ===== -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <p class="hero-kicker reveal">ROBOTICS · AI · PHD APPLICATION</p>
+      <h1 class="hero-title reveal">
+        <span class="glitch" data-text="你好，我是">你好，我是</span>
+        <span class="hero-name" id="hero-name">盖东泽</span>
+      </h1>
+      <p class="hero-sub reveal" id="hero-sub">
+        机器人方向研究生 / 研究者 —— 专注于<em>自主机器人、感知与控制、具身智能</em>。
+        以热爱驱动，用作品说话。
+      </p>
+      <div class="hero-tags reveal">
+        <span class="tag">Robotics</span>
+        <span class="tag">Embodied AI</span>
+        <span class="tag">Motion Planning</span>
+        <span class="tag">SLAM</span>
+        <span class="tag">ROS / ROS2</span>
+      </div>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn btn-primary">查看机器人项目 <span class="arrow">→</span></a>
+        <a href="#resume" class="btn btn-ghost">我的简历</a>
+      </div>
+    </div>
+    <div class="hero-robot reveal" aria-hidden="true">
+      <div class="robot-head">
+        <div class="robot-eye eye-l"></div>
+        <div class="robot-eye eye-r"></div>
+        <div class="robot-mouth"></div>
+      </div>
+      <div class="robot-body">
+        <div class="robot-core"></div>
+      </div>
+      <div class="robot-arm arm-l"></div>
+      <div class="robot-arm arm-r"></div>
+      <div class="robot-shadow"></div>
+    </div>
+    <a href="#projects" class="scroll-hint reveal" aria-label="向下滚动">
+      <span class="scroll-mouse"></span>
+      <span class="scroll-text">SCROLL</span>
+    </a>
+  </section>
+
+  <!-- ===== 机器人项目作品集 ===== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-index">01</p>
+        <h2 class="section-title">机器人项目<span class="accent">作品集</span></h2>
+        <p class="section-desc">以下项目按时间顺序排列，持续更新中。点击卡片可展开完整详情。</p>
+      </div>
+
+      <!-- 时间轴 -->
+      <div class="timeline" id="projects-grid">
+        <!-- 项目卡片由 JS 从 projects.js 数据动态渲染 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 简历 ===== -->
+  <section class="section section-alt" id="resume">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-index">02</p>
+        <h2 class="section-title">个人<span class="accent">简历</span></h2>
+        <p class="section-desc">教育背景、项目经历、技术技能与成果获奖。未提供的内容以占位标注，可随时补充。</p>
+      </div>
+
+      <div class="resume-layout">
+        <!-- 左侧：简历主体 -->
+        <div class="resume-main">
+          <div class="resume-block reveal" id="resume-education">
+            <h3 class="resume-h"><span class="icon">🎓</span>教育背景</h3>
+            <div class="resume-items" id="resume-education-list"></div>
+          </div>
+          <div class="resume-block reveal" id="resume-experience">
+            <h3 class="resume-h"><span class="icon">🔧</span>项目经历</h3>
+            <div class="resume-items" id="resume-experience-list"></div>
+          </div>
+          <div class="resume-block reveal" id="resume-awards">
+            <h3 class="resume-h"><span class="icon">🏆</span>成果 / 获奖</h3>
+            <div class="resume-items" id="resume-awards-list"></div>
+          </div>
+        </div>
+
+        <!-- 右侧：技能 + 下载 -->
+        <aside class="resume-side">
+          <div class="resume-block reveal" id="resume-skills">
+            <h3 class="resume-h"><span class="icon">⚙️</span>技术技能</h3>
+            <div class="skills" id="resume-skills-list"></div>
+          </div>
+          <div class="resume-block resume-cta reveal">
+            <h3 class="resume-h"><span class="icon">📄</span>简历文件</h3>
+            <p class="cta-hint">查看或下载完整简历 PDF（简历内容尚未填写，占位预览）。</p>
+            <button class="btn btn-primary btn-block" id="btn-preview-resume">预览简历</button>
+            <button class="btn btn-ghost btn-block" id="btn-download-resume">下载简历</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 研究兴趣 / 博士申请方向 ===== -->
+  <section class="section" id="research">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-index">03</p>
+        <h2 class="section-title">研究兴趣<span class="accent">· 博士申请方向</span></h2>
+        <p class="section-desc">我计划在博士阶段深入研究的方向，以及希望与之合作的课题组方向。</p>
+      </div>
+
+      <div class="research-grid" id="research-grid">
+        <!-- 研究兴趣卡片由 JS 渲染 -->
+      </div>
+
+      <div class="research-statement reveal">
+        <h3 class="statement-h">研究愿景 <span class="accent">Statement</span></h3>
+        <p class="statement-text">
+          [此处为你的研究愿景 / 个人陈述占位。请用 3-5 句话描述：你希望解决的核心科学问题、
+          已有的研究基础、以及博士阶段拟开展的研究计划。]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系方式 ===== -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-index">04</p>
+        <h2 class="section-title">联系<span class="accent">方式</span></h2>
+        <p class="section-desc">期待与志同道合的导师、同行交流合作，欢迎随时联系。</p>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card reveal" href="mailto:gdz3193354212@163.com">
+          <span class="contact-icon">✉</span>
+          <span class="contact-label">邮箱</span>
+          <span class="contact-value">gdz3193354212@163.com</span>
+        </a>
+        <a class="contact-card reveal" href="tel:+8613940183365">
+          <span class="contact-icon">☎</span>
+          <span class="contact-label">电话</span>
+          <span class="contact-value">+86 13940183365</span>
+        </a>
+        <a class="contact-card reveal" href="#" data-copy="3193354212">
+          <span class="contact-icon">✆</span>
+          <span class="contact-label">微信</span>
+          <span class="contact-value">3193354212</span>
+        </a>
+        <a class="contact-card reveal" href="#" id="contact-github">
+          <span class="contact-icon">⌥</span>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">github.com/盖东泽</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="footer">
+    <p>© <span id="year"></span> 盖东泽 · 机器人方向博士申请主页 · <span class="accent">Powered by Passion</span></p>
+  </footer>
+
+  <!-- ===== 项目详情弹窗 ===== -->
+  <div class="modal" id="project-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel" id="modal-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="关闭">✕</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===== 简历预览弹窗 ===== -->
+  <div class="modal" id="resume-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="resume-backdrop"></div>
+    <div class="modal-panel modal-panel--resume" role="dialog" aria-modal="true">
+      <button class="modal-close" id="resume-close" aria-label="关闭">✕</button>
+      <div class="modal-body" id="resume-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
